@@ -43,12 +43,12 @@ def create_student(db, data):
     check_email_is_free(db, data.email)
     try:
         return student_model.add(db, data)
-    except IntegrityError:
+    except IntegrityError as err:
         # Two requests with the same email arrived at the same moment: both
         # passed the check above, and the database's unique index stopped
         # the second one.
         db.rollback()
-        raise email_taken_error()
+        raise email_taken_error() from err
 
 
 def list_students(db):
@@ -64,9 +64,9 @@ def update_student(db, student_id, data):
     check_email_is_free(db, data.email, ignore_id=student_id)
     try:
         return student_model.replace(db, student, data)
-    except IntegrityError:
+    except IntegrityError as err:
         db.rollback()
-        raise email_taken_error()
+        raise email_taken_error() from err
 
 
 def delete_student(db, student_id):
