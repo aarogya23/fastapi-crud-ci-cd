@@ -9,7 +9,6 @@ from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from database import Base
 
-
 # ---------- Pydantic models (the shape of the data in the API) ----------
 
 class StudentCreate(BaseModel):
